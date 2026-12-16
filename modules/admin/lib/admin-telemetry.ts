@@ -1,5 +1,5 @@
-﻿import type { AuditRow } from "@/lib/admin-log";
-import type { Overview, User, UserDetails, UserStatus } from "@/app/(admin)/_components/types";
+﻿import type { AuditRow } from "@/modules/admin/server/admin-log";
+import type { Overview, User, UserDetails, UserStatus } from "@/modules/admin/components/types";
 
 export interface DirectoryHealthSummary {
   totalUsers: number;

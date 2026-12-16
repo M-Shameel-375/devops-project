@@ -64,3 +64,8 @@ next-env.d.ts
 /.vscode/
 /.idea/
 /.github/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/cicd.yml

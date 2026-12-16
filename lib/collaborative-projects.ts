@@ -80,7 +80,7 @@ export function evaluateMilestoneStage_1(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_2(
@@ -89,7 +89,7 @@ export function evaluateMilestoneStage_2(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_3(
@@ -98,7 +98,7 @@ export function evaluateMilestoneStage_3(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_4(
@@ -107,7 +107,7 @@ export function evaluateMilestoneStage_4(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_5(
@@ -116,7 +116,7 @@ export function evaluateMilestoneStage_5(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_6(
@@ -125,7 +125,7 @@ export function evaluateMilestoneStage_6(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_7(
@@ -134,7 +134,7 @@ export function evaluateMilestoneStage_7(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_8(
@@ -143,7 +143,7 @@ export function evaluateMilestoneStage_8(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_9(
@@ -152,7 +152,7 @@ export function evaluateMilestoneStage_9(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_10(
@@ -161,7 +161,7 @@ export function evaluateMilestoneStage_10(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_11(
@@ -170,7 +170,7 @@ export function evaluateMilestoneStage_11(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_12(
@@ -179,7 +179,7 @@ export function evaluateMilestoneStage_12(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_13(
@@ -188,7 +188,7 @@ export function evaluateMilestoneStage_13(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_14(
@@ -197,7 +197,7 @@ export function evaluateMilestoneStage_14(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_15(
@@ -206,7 +206,7 @@ export function evaluateMilestoneStage_15(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_16(
@@ -215,7 +215,7 @@ export function evaluateMilestoneStage_16(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_17(
@@ -224,7 +224,7 @@ export function evaluateMilestoneStage_17(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_18(
@@ -233,7 +233,7 @@ export function evaluateMilestoneStage_18(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_19(
@@ -242,7 +242,7 @@ export function evaluateMilestoneStage_19(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_20(
@@ -251,7 +251,7 @@ export function evaluateMilestoneStage_20(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_21(
@@ -260,7 +260,7 @@ export function evaluateMilestoneStage_21(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_22(
@@ -269,7 +269,7 @@ export function evaluateMilestoneStage_22(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_23(
@@ -278,7 +278,7 @@ export function evaluateMilestoneStage_23(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_24(
@@ -287,7 +287,7 @@ export function evaluateMilestoneStage_24(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_25(
@@ -296,7 +296,7 @@ export function evaluateMilestoneStage_25(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_26(
@@ -305,7 +305,7 @@ export function evaluateMilestoneStage_26(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_27(
@@ -314,7 +314,7 @@ export function evaluateMilestoneStage_27(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_28(
@@ -323,7 +323,7 @@ export function evaluateMilestoneStage_28(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_29(
@@ -332,7 +332,7 @@ export function evaluateMilestoneStage_29(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_30(
@@ -341,7 +341,7 @@ export function evaluateMilestoneStage_30(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_31(
@@ -350,7 +350,7 @@ export function evaluateMilestoneStage_31(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_32(
@@ -359,7 +359,7 @@ export function evaluateMilestoneStage_32(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_33(
@@ -368,7 +368,7 @@ export function evaluateMilestoneStage_33(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_34(
@@ -377,7 +377,7 @@ export function evaluateMilestoneStage_34(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_35(
@@ -386,7 +386,7 @@ export function evaluateMilestoneStage_35(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_36(
@@ -395,7 +395,7 @@ export function evaluateMilestoneStage_36(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_37(
@@ -404,7 +404,7 @@ export function evaluateMilestoneStage_37(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_38(
@@ -413,7 +413,7 @@ export function evaluateMilestoneStage_38(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_39(
@@ -422,7 +422,7 @@ export function evaluateMilestoneStage_39(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_40(
@@ -431,7 +431,7 @@ export function evaluateMilestoneStage_40(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_41(
@@ -440,7 +440,7 @@ export function evaluateMilestoneStage_41(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_42(
@@ -449,7 +449,7 @@ export function evaluateMilestoneStage_42(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_43(
@@ -458,7 +458,7 @@ export function evaluateMilestoneStage_43(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_44(
@@ -467,7 +467,7 @@ export function evaluateMilestoneStage_44(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_45(
@@ -476,7 +476,7 @@ export function evaluateMilestoneStage_45(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_46(
@@ -485,7 +485,7 @@ export function evaluateMilestoneStage_46(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_47(
@@ -494,7 +494,7 @@ export function evaluateMilestoneStage_47(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_48(
@@ -503,7 +503,7 @@ export function evaluateMilestoneStage_48(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_49(
@@ -512,7 +512,7 @@ export function evaluateMilestoneStage_49(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_50(
@@ -521,7 +521,7 @@ export function evaluateMilestoneStage_50(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_51(
@@ -530,7 +530,7 @@ export function evaluateMilestoneStage_51(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_52(
@@ -539,7 +539,7 @@ export function evaluateMilestoneStage_52(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_53(
@@ -548,7 +548,7 @@ export function evaluateMilestoneStage_53(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_54(
@@ -557,7 +557,7 @@ export function evaluateMilestoneStage_54(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_55(
@@ -566,7 +566,7 @@ export function evaluateMilestoneStage_55(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_56(
@@ -575,7 +575,7 @@ export function evaluateMilestoneStage_56(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_57(
@@ -584,7 +584,7 @@ export function evaluateMilestoneStage_57(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_58(
@@ -593,7 +593,7 @@ export function evaluateMilestoneStage_58(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_59(
@@ -602,7 +602,7 @@ export function evaluateMilestoneStage_59(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_60(
@@ -611,7 +611,7 @@ export function evaluateMilestoneStage_60(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_61(
@@ -620,7 +620,7 @@ export function evaluateMilestoneStage_61(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_62(
@@ -629,7 +629,7 @@ export function evaluateMilestoneStage_62(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_63(
@@ -638,7 +638,7 @@ export function evaluateMilestoneStage_63(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_64(
@@ -647,7 +647,7 @@ export function evaluateMilestoneStage_64(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_65(
@@ -656,7 +656,7 @@ export function evaluateMilestoneStage_65(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_66(
@@ -665,7 +665,7 @@ export function evaluateMilestoneStage_66(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_67(
@@ -674,7 +674,7 @@ export function evaluateMilestoneStage_67(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_68(
@@ -683,7 +683,7 @@ export function evaluateMilestoneStage_68(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_69(
@@ -692,7 +692,7 @@ export function evaluateMilestoneStage_69(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_70(
@@ -701,7 +701,7 @@ export function evaluateMilestoneStage_70(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_71(
@@ -710,7 +710,7 @@ export function evaluateMilestoneStage_71(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_72(
@@ -719,7 +719,7 @@ export function evaluateMilestoneStage_72(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_73(
@@ -728,7 +728,7 @@ export function evaluateMilestoneStage_73(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_74(
@@ -737,7 +737,7 @@ export function evaluateMilestoneStage_74(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_75(
@@ -746,7 +746,7 @@ export function evaluateMilestoneStage_75(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_76(
@@ -755,7 +755,7 @@ export function evaluateMilestoneStage_76(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_77(
@@ -764,7 +764,7 @@ export function evaluateMilestoneStage_77(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_78(
@@ -773,7 +773,7 @@ export function evaluateMilestoneStage_78(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_79(
@@ -782,7 +782,7 @@ export function evaluateMilestoneStage_79(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_80(
@@ -791,7 +791,7 @@ export function evaluateMilestoneStage_80(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_81(
@@ -800,7 +800,7 @@ export function evaluateMilestoneStage_81(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_82(
@@ -809,7 +809,7 @@ export function evaluateMilestoneStage_82(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_83(
@@ -818,7 +818,7 @@ export function evaluateMilestoneStage_83(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_84(
@@ -827,7 +827,7 @@ export function evaluateMilestoneStage_84(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_85(
@@ -836,7 +836,7 @@ export function evaluateMilestoneStage_85(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_86(
@@ -845,7 +845,7 @@ export function evaluateMilestoneStage_86(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_87(
@@ -854,7 +854,7 @@ export function evaluateMilestoneStage_87(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_88(
@@ -863,7 +863,7 @@ export function evaluateMilestoneStage_88(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_89(
@@ -872,7 +872,7 @@ export function evaluateMilestoneStage_89(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_90(
@@ -881,7 +881,7 @@ export function evaluateMilestoneStage_90(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_91(
@@ -890,7 +890,7 @@ export function evaluateMilestoneStage_91(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_92(
@@ -899,7 +899,7 @@ export function evaluateMilestoneStage_92(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_93(
@@ -908,7 +908,7 @@ export function evaluateMilestoneStage_93(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_94(
@@ -917,7 +917,7 @@ export function evaluateMilestoneStage_94(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_95(
@@ -926,7 +926,7 @@ export function evaluateMilestoneStage_95(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_96(
@@ -935,7 +935,7 @@ export function evaluateMilestoneStage_96(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_97(
@@ -944,7 +944,7 @@ export function evaluateMilestoneStage_97(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_98(
@@ -953,7 +953,7 @@ export function evaluateMilestoneStage_98(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_99(
@@ -962,7 +962,7 @@ export function evaluateMilestoneStage_99(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_100(
@@ -971,7 +971,7 @@ export function evaluateMilestoneStage_100(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_101(
@@ -980,7 +980,7 @@ export function evaluateMilestoneStage_101(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_102(
@@ -989,7 +989,7 @@ export function evaluateMilestoneStage_102(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_103(
@@ -998,7 +998,7 @@ export function evaluateMilestoneStage_103(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_104(
@@ -1007,7 +1007,7 @@ export function evaluateMilestoneStage_104(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_105(
@@ -1016,7 +1016,7 @@ export function evaluateMilestoneStage_105(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_106(
@@ -1025,7 +1025,7 @@ export function evaluateMilestoneStage_106(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_107(
@@ -1034,7 +1034,7 @@ export function evaluateMilestoneStage_107(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_108(
@@ -1043,7 +1043,7 @@ export function evaluateMilestoneStage_108(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_109(
@@ -1052,7 +1052,7 @@ export function evaluateMilestoneStage_109(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_110(
@@ -1061,7 +1061,7 @@ export function evaluateMilestoneStage_110(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_111(
@@ -1070,7 +1070,7 @@ export function evaluateMilestoneStage_111(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_112(
@@ -1079,7 +1079,7 @@ export function evaluateMilestoneStage_112(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_113(
@@ -1088,7 +1088,7 @@ export function evaluateMilestoneStage_113(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_114(
@@ -1097,7 +1097,7 @@ export function evaluateMilestoneStage_114(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_115(
@@ -1106,7 +1106,7 @@ export function evaluateMilestoneStage_115(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_116(
@@ -1115,7 +1115,7 @@ export function evaluateMilestoneStage_116(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_117(
@@ -1124,7 +1124,7 @@ export function evaluateMilestoneStage_117(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_118(
@@ -1133,7 +1133,7 @@ export function evaluateMilestoneStage_118(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_119(
@@ -1142,7 +1142,7 @@ export function evaluateMilestoneStage_119(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_120(
@@ -1151,7 +1151,7 @@ export function evaluateMilestoneStage_120(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_121(
@@ -1160,7 +1160,7 @@ export function evaluateMilestoneStage_121(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_122(
@@ -1169,7 +1169,7 @@ export function evaluateMilestoneStage_122(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_123(
@@ -1178,7 +1178,7 @@ export function evaluateMilestoneStage_123(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_124(
@@ -1187,7 +1187,7 @@ export function evaluateMilestoneStage_124(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_125(
@@ -1196,7 +1196,7 @@ export function evaluateMilestoneStage_125(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_126(
@@ -1205,7 +1205,7 @@ export function evaluateMilestoneStage_126(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_127(
@@ -1214,7 +1214,7 @@ export function evaluateMilestoneStage_127(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_128(
@@ -1223,7 +1223,7 @@ export function evaluateMilestoneStage_128(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_129(
@@ -1232,7 +1232,7 @@ export function evaluateMilestoneStage_129(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_130(
@@ -1241,7 +1241,7 @@ export function evaluateMilestoneStage_130(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_131(
@@ -1250,7 +1250,7 @@ export function evaluateMilestoneStage_131(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_132(
@@ -1259,7 +1259,7 @@ export function evaluateMilestoneStage_132(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_133(
@@ -1268,7 +1268,7 @@ export function evaluateMilestoneStage_133(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_134(
@@ -1277,7 +1277,7 @@ export function evaluateMilestoneStage_134(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_135(
@@ -1286,7 +1286,7 @@ export function evaluateMilestoneStage_135(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_136(
@@ -1295,7 +1295,7 @@ export function evaluateMilestoneStage_136(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_137(
@@ -1304,7 +1304,7 @@ export function evaluateMilestoneStage_137(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_138(
@@ -1313,7 +1313,7 @@ export function evaluateMilestoneStage_138(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_139(
@@ -1322,7 +1322,7 @@ export function evaluateMilestoneStage_139(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }
 
 export function evaluateMilestoneStage_140(
@@ -1331,5 +1331,5 @@ export function evaluateMilestoneStage_140(
 ): string {
   if (totalCount <= 0) return "uninitialized";
   if (completedCount >= totalCount) return "ready-for-portfolio-credit";
-  return stage--of-;
+  return `stage-${completedCount}-of-${totalCount}`;
 }

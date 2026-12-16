@@ -133,6 +133,7 @@ export function LandingFooter() {
           </Link>
           <p className="text-center text-sm text-(--text-subtle)">
             © {new Date().getFullYear()} Skill-Verse. All rights reserved.
+            <span className="block">App Version: {process.env.NEXT_PUBLIC_APP_VERSION}</span>
           </p>
           <nav aria-label="Legal" className="flex gap-5 text-sm font-semibold text-(--text-muted)">
             <Link className="transition-colors hover:text-(--text)" href="/privacy">

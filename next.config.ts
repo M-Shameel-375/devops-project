@@ -32,6 +32,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   allowedDevOrigins: ["192.168.56.1"],
   poweredByHeader: false,
   // Uploaded photos are resized to the size they're shown at, instead of sent full size.

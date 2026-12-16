@@ -1,6 +1,8 @@
 allowBuilds:
-  msgpackr-extract: set this to true or false
-  unrs-resolver: set this to true or false
+  core-js: false
+  esbuild: false
+  msgpackr-extract: false
+  unrs-resolver: false
 minimumReleaseAgeExclude:
   - '@next/env@16.4.5'
   - '@next/eslint-plugin-next@16.4.5'
