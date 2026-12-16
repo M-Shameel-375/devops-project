@@ -1,0 +1,239 @@
+/*
+ * Skill-Verse design tokens: the only place app colours are defined.
+ *
+ * Accent colours are derived from --brand-h and --brand-c, which come from the
+ * active theme (see lib/theme/themes.ts). Lightness is fixed for each token, so
+ * contrast stays the same in every theme. Dark mode uses neutral slate surfaces,
+ * so the theme colour shows as an accent and doesn't tint the whole screen.
+ * Feature stylesheets must use these variables and never hard-code a colour.
+ */
+
+:root {
+  color-scheme: light;
+
+  --brand-h: var(--theme-h, 250);
+  --brand-c: var(--theme-c-light, 0.135);
+  --tint: calc(var(--brand-c) * 0.16);
+
+  /* Warm paper and ink. The neutrals don't take the theme colour, so the theme reads as an
+     accent instead of tinting every surface, which is what makes generated UIs look alike. */
+  --paper-h: 80;
+  --ink-h: 55;
+
+  /* Surfaces */
+  --bg: oklch(0.974 0.009 var(--paper-h));
+  --bg-subtle: oklch(0.955 0.011 var(--paper-h));
+  --surface: oklch(0.994 0.004 var(--paper-h));
+  --surface-2: oklch(0.958 0.01 var(--paper-h));
+  --surface-3: oklch(0.925 0.013 var(--paper-h));
+  --surface-glass: oklch(0.994 0.004 var(--paper-h) / 0.8);
+
+  /* Text */
+  --text: oklch(0.235 0.014 var(--ink-h));
+  --text-muted: oklch(0.44 0.014 var(--ink-h));
+  --text-subtle: oklch(0.525 0.012 var(--ink-h));
+
+  /* Lines */
+  --line: oklch(0.895 0.012 var(--paper-h));
+  --line-strong: oklch(0.8 0.016 var(--paper-h));
+
+  /* A marker highlight, for hand-drawn emphasis. */
+  --highlight: oklch(0.91 0.13 98);
+
+  /* Brand */
+  --primary-solid: oklch(0.47 var(--brand-c) var(--brand-h));
+  --primary-hover: oklch(0.41 var(--brand-c) var(--brand-h));
+  --on-primary: oklch(0.99 0 0);
+  --primary-text: oklch(0.42 var(--brand-c) var(--brand-h));
+  --primary-soft: oklch(0.945 calc(var(--brand-c) * 0.32) var(--brand-h));
+  --primary-soft-line: oklch(0.86 calc(var(--brand-c) * 0.5) var(--brand-h));
+  --on-primary-soft: oklch(0.36 var(--brand-c) var(--brand-h));
+  --glow: oklch(0.72 var(--brand-c) var(--brand-h) / 0.22);
+
+  /* A second hue from the theme, for variety in illustrations */
+  --accent-2: oklch(0.47 var(--brand-c) calc(var(--brand-h) + 55));
+  --accent-2-soft: oklch(0.945 calc(var(--brand-c) * 0.32) calc(var(--brand-h) + 55));
+  --on-accent-2-soft: oklch(0.38 var(--brand-c) calc(var(--brand-h) + 55));
+
+  /* A rich panel that always carries light text */
+  --deep: oklch(0.39 calc(var(--brand-c) * 0.85) var(--brand-h));
+  --deep-2: oklch(0.3 calc(var(--brand-c) * 0.7) var(--brand-h));
+  --deep-line: oklch(0.99 0 0 / 0.2);
+  --deep-surface: oklch(0.99 0 0 / 0.12);
+  --deep-glass: oklch(0.24 calc(var(--brand-c) * 0.5) var(--brand-h) / 0.5);
+  --on-deep: oklch(0.99 0 0);
+  --on-deep-muted: oklch(0.92 calc(var(--brand-c) * 0.15) var(--brand-h));
+  --deep-accent: oklch(0.88 calc(var(--brand-c) * 0.9) var(--brand-h));
+  /* The navy app sidebar (new design preview): the same ocean blue as the loader. */
+  --sidebar-bg: oklch(0.31 calc(var(--brand-c) * 0.82) var(--brand-h));
+  --sidebar-line: oklch(0.99 0 0 / 0.1);
+  --sidebar-text: oklch(0.88 calc(var(--brand-c) * 0.22) var(--brand-h));
+  --sidebar-heading: oklch(0.74 calc(var(--brand-c) * 0.35) var(--brand-h));
+  --sidebar-strong: oklch(0.99 0 0);
+  --sidebar-hover: oklch(0.99 0 0 / 0.08);
+  --sidebar-active: oklch(0.5 var(--brand-c) var(--brand-h));
+  /* A cooler page colour that sits well next to the navy sidebar. */
+  --page-cool: oklch(0.975 calc(var(--brand-c) * 0.05) var(--brand-h));
+  --aurora-1: oklch(0.56 calc(var(--brand-c) * 1.3) var(--brand-h) / 0.75);
+  --aurora-2: oklch(0.5 calc(var(--brand-c) * 1.1) calc(var(--brand-h) + 60) / 0.6);
+  --aurora-3: oklch(0.5 calc(var(--brand-c) * 1.1) calc(var(--brand-h) + 28) / 0.5);
+
+  /* The soft side panel on the auth pages */
+  --panel-bg: oklch(0.975 calc(var(--tint) * 0.8) var(--brand-h));
+  --panel-tint: oklch(0.9 calc(var(--brand-c) * 0.45) var(--brand-h) / 0.8);
+  --panel-warm: oklch(0.92 0.05 50 / 0.75);
+  --panel-dot: oklch(0.6 calc(var(--brand-c) * 0.5) var(--brand-h) / 0.3);
+  --panel-card: oklch(0.998 calc(var(--tint) * 0.3) var(--brand-h) / 0.78);
+
+  /* Status colours keep their meaning under every theme */
+  --success: oklch(0.45 0.115 155);
+  --success-soft: oklch(0.95 0.035 155);
+  --success-line: oklch(0.85 0.07 155);
+  --warning: oklch(0.47 0.1 70);
+  --warning-soft: oklch(0.95 0.05 85);
+  --warning-line: oklch(0.85 0.09 80);
+  --danger: oklch(0.5 0.18 27);
+  --danger-hover: oklch(0.44 0.18 27);
+  --danger-soft: oklch(0.95 0.025 27);
+  --danger-line: oklch(0.85 0.07 27);
+  --info: oklch(0.47 0.12 245);
+  --info-soft: oklch(0.95 0.025 245);
+  --info-line: oklch(0.85 0.06 245);
+  --on-status: oklch(0.99 0 0);
+
+  /* Depth */
+  --overlay: oklch(0.2 calc(var(--tint) * 2) var(--brand-h) / 0.42);
+  /* One soft, neutral shadow family: light enough to lift a surface without a coloured glow. */
+  --shadow-sm: 0 1px 2px oklch(0.2 0 0 / 0.05);
+  --shadow-md: 0 1px 2px oklch(0.2 0 0 / 0.04), 0 8px 20px -10px oklch(0.2 0 0 / 0.12);
+  --shadow-lg: 0 2px 4px oklch(0.2 0 0 / 0.04), 0 20px 44px -20px oklch(0.2 0 0 / 0.2);
+  --shadow-primary: 0 4px 12px -6px oklch(0.2 0 0 / 0.2);
+
+  /* shadcn/ui names, all mapped to the tokens above */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--primary-solid);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--primary-soft);
+  --secondary-foreground: var(--on-primary-soft);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--on-primary-soft);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--on-status);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--primary-solid);
+  --chart-1: var(--primary-solid);
+  --chart-2: var(--accent-2);
+  --chart-3: var(--info);
+  --chart-4: var(--warning);
+  --chart-5: var(--danger);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--primary-solid);
+  --sidebar-primary-foreground: var(--on-primary);
+  --sidebar-accent: var(--primary-soft);
+  --sidebar-accent-foreground: var(--on-primary-soft);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--primary-solid);
+
+  --radius: 0.5rem;
+
+  /* Video calls stay dark in both modes, like most call apps, so faces stand out. */
+  --call-bg: oklch(0.17 0.012 258);
+  --call-surface: oklch(0.23 0.014 258);
+  --call-surface-2: oklch(0.29 0.016 258);
+  --call-line: oklch(0.99 0 0 / 0.1);
+  --call-text: oklch(0.97 0.003 258);
+  --call-muted: oklch(0.75 0.012 258);
+  --call-danger: oklch(0.62 0.2 25);
+  --call-overlay: oklch(0.12 0.01 258 / 0.6);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --brand-h: var(--theme-h, 250);
+  --brand-c: var(--theme-c-dark, 0.11);
+
+  /* Neutral slate, the same in every theme */
+  --slate-h: 258;
+  --slate-c: 0.016;
+
+  --highlight: oklch(0.6 0.11 95 / 0.45);
+
+  --bg: oklch(0.245 var(--slate-c) var(--slate-h));
+  --bg-subtle: oklch(0.265 var(--slate-c) var(--slate-h));
+  --surface: oklch(0.29 var(--slate-c) var(--slate-h));
+  --surface-2: oklch(0.325 var(--slate-c) var(--slate-h));
+  --surface-3: oklch(0.365 var(--slate-c) var(--slate-h));
+  --surface-glass: oklch(0.29 var(--slate-c) var(--slate-h) / 0.82);
+
+  --text: oklch(0.975 0.004 var(--slate-h));
+  --text-muted: oklch(0.85 0.012 var(--slate-h));
+  --text-subtle: oklch(0.77 0.014 var(--slate-h));
+
+  --line: oklch(0.385 var(--slate-c) var(--slate-h));
+  --line-strong: oklch(0.5 var(--slate-c) var(--slate-h));
+
+  --primary-solid: oklch(0.8 var(--brand-c) var(--brand-h));
+  --primary-hover: oklch(0.86 var(--brand-c) var(--brand-h));
+  --on-primary: oklch(0.22 calc(var(--brand-c) * 0.5) var(--brand-h));
+  --primary-text: oklch(0.85 var(--brand-c) var(--brand-h));
+  --primary-soft: oklch(0.37 calc(var(--brand-c) * 0.48) var(--brand-h));
+  --primary-soft-line: oklch(0.5 calc(var(--brand-c) * 0.65) var(--brand-h));
+  --on-primary-soft: oklch(0.93 calc(var(--brand-c) * 0.65) var(--brand-h));
+  --glow: oklch(0.72 var(--brand-c) var(--brand-h) / 0.17);
+
+  --accent-2: oklch(0.8 var(--brand-c) calc(var(--brand-h) + 55));
+  --accent-2-soft: oklch(0.37 calc(var(--brand-c) * 0.48) calc(var(--brand-h) + 55));
+  --on-accent-2-soft: oklch(0.93 calc(var(--brand-c) * 0.65) calc(var(--brand-h) + 55));
+
+  --deep: oklch(0.36 calc(var(--brand-c) * 0.62) var(--brand-h));
+  --deep-2: oklch(0.29 calc(var(--brand-c) * 0.3) var(--slate-h));
+  --deep-glass: oklch(0.24 0.02 var(--slate-h) / 0.55);
+  --sidebar-bg: oklch(0.22 calc(var(--brand-c) * 0.45) var(--brand-h));
+  --sidebar-line: oklch(0.99 0 0 / 0.08);
+  --sidebar-text: oklch(0.86 calc(var(--brand-c) * 0.2) var(--brand-h));
+  --sidebar-heading: oklch(0.68 calc(var(--brand-c) * 0.3) var(--brand-h));
+  --sidebar-strong: oklch(0.99 0 0);
+  --sidebar-hover: oklch(0.99 0 0 / 0.06);
+  --sidebar-active: oklch(0.45 calc(var(--brand-c) * 0.9) var(--brand-h));
+  --page-cool: var(--bg);
+  --aurora-1: oklch(0.52 calc(var(--brand-c) * 1.05) var(--brand-h) / 0.7);
+  --aurora-2: oklch(0.48 calc(var(--brand-c) * 0.95) calc(var(--brand-h) + 60) / 0.55);
+  --aurora-3: oklch(0.46 calc(var(--brand-c) * 0.95) calc(var(--brand-h) + 28) / 0.45);
+
+  --panel-bg: oklch(0.27 var(--slate-c) var(--slate-h));
+  --panel-tint: oklch(0.42 calc(var(--brand-c) * 0.6) var(--brand-h) / 0.5);
+  --panel-warm: oklch(0.4 0.05 50 / 0.32);
+  --panel-dot: oklch(0.75 calc(var(--brand-c) * 0.4) var(--brand-h) / 0.16);
+  --panel-card: oklch(0.32 var(--slate-c) var(--slate-h) / 0.82);
+
+  --success: oklch(0.84 0.12 155);
+  --success-soft: oklch(0.36 0.05 155);
+  --success-line: oklch(0.5 0.08 155);
+  --warning: oklch(0.87 0.11 85);
+  --warning-soft: oklch(0.37 0.05 85);
+  --warning-line: oklch(0.52 0.08 85);
+  --danger: oklch(0.83 0.1 27);
+  --danger-hover: oklch(0.87 0.09 27);
+  --danger-soft: oklch(0.37 0.06 27);
+  --danger-line: oklch(0.52 0.09 27);
+  --info: oklch(0.84 0.09 245);
+  --info-soft: oklch(0.36 0.05 245);
+  --info-line: oklch(0.5 0.08 245);
+  --on-status: oklch(0.22 0.02 27);
+
+  --overlay: oklch(0.14 var(--slate-c) var(--slate-h) / 0.58);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px oklch(0 0 0 / 0.25), 0 8px 20px -10px oklch(0 0 0 / 0.45);
+  --shadow-lg: 0 2px 4px oklch(0 0 0 / 0.25), 0 20px 44px -20px oklch(0 0 0 / 0.55);
+  --shadow-primary: 0 4px 12px -6px oklch(0 0 0 / 0.45);
+}
