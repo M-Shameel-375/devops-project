@@ -6,6 +6,7 @@ import { requireUser } from "@/shared/auth/user-auth";
 import { AiError, completeChat } from "@/shared/ai/ai-client";
 import { aiChatContext, toNote, type NoteRow } from "@/modules/peer-to-peer/server/ai-chat";
 import { chatTranscript, limitsFor, logAiRequest, notesMessages } from "@/shared/ai/ai-server";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const MIN_MESSAGES = 4;
 const bodySchema = z.object({ visibility: z.enum(["private", "shared"]) });
@@ -14,7 +15,7 @@ const bodySchema = z.object({ visibility: z.enum(["private", "shared"]) });
  * Writes study notes from the whole chat in one click. "private" notes are for you,
  * "shared" notes show in both people's AI panel.
  */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params, raw] = await Promise.all([requireUser(), context.params, request.json().catch(() => null)]);
   if (user instanceof NextResponse) return user;
 
@@ -73,3 +74,5 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
   return NextResponse.json({ note: toNote(data as NoteRow, user.id, swap.partner, swap.me), notesLeft: limits.notesLeft - 1 }, { status: 201 });
 }
+
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/ai/notes", __httpMetrics_POST);

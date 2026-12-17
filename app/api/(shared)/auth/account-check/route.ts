@@ -3,6 +3,7 @@ import * as z from "zod";
 
 import { allowAuthRequest, clientAddress } from "@/shared/auth/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type AccountStatus =
   | "available"
@@ -22,7 +23,7 @@ function response(
   );
 }
 
-export async function GET(request: NextRequest) {
+async function __httpMetrics_GET(request: NextRequest) {
   const parsedEmail = z.email().safeParse(request.nextUrl.searchParams.get("email")?.trim().toLowerCase());
   const purpose = request.nextUrl.searchParams.get("purpose") ?? "signup";
   const isReset = purpose === "password-reset";
@@ -100,3 +101,5 @@ export async function GET(request: NextRequest) {
     );
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/auth/account-check", __httpMetrics_GET);

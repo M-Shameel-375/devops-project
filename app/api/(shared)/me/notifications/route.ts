@@ -3,11 +3,12 @@ import * as z from "zod";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NOTIFICATION_LIMIT = 20;
 const markSchema = z.object({ id: z.uuid().optional() });
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -38,7 +39,7 @@ export async function GET() {
 }
 
 /** Marks one notification as read, or all of them when no ID is given. */
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -61,3 +62,6 @@ export async function PATCH(request: Request) {
 
   return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/notifications", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/me/notifications", __httpMetrics_PATCH);

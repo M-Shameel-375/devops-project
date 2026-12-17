@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { refuseUserAction, requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { computeTrust, refreshTrust, REPORT_PENALTY, TRUST_ADJUSTMENT_LIMIT, TRUST_WEIGHTS } from "@/shared/trust/trust-score";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("adjust"), adjustment: z.number().int().min(-TRUST_ADJUSTMENT_LIMIT).max(TRUST_ADJUSTMENT_LIMIT), reason: z.string().trim().min(3).max(300) }),
@@ -32,7 +33,7 @@ async function loadTrust(userId: string) {
 }
 
 /** How a member's Trust Score is made up, its recent changes, and any admin adjustment. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
   const parsed = z.uuid().safeParse((await context.params).id);
@@ -44,7 +45,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 }
 
 /** Sets an admin adjustment (with a reason) or recalculates the score now. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
   const parsed = z.uuid().safeParse((await context.params).id);
@@ -75,3 +76,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   const trust = await loadTrust(parsed.data);
   return NextResponse.json({ ...trust, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/users/[id]/trust", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/users/[id]/trust", __httpMetrics_PATCH);

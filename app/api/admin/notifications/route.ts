@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { AdminNotification } from "@/modules/admin/lib/api-types";
 import { AUDIT_ACTIONS, type AuditAction } from "@/modules/admin/lib/permissions";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const LIMIT = 60;
@@ -22,7 +23,7 @@ const REPORT_REASONS: Record<string, string> = {
  * new reports, help requests, sign-ups, locked sign-ins and other admins' actions.
  * Read and unread is kept per admin in their browser.
  */
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -91,3 +92,5 @@ export async function GET() {
   items.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
   return NextResponse.json(items.slice(0, LIMIT), { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/notifications", __httpMetrics_GET);

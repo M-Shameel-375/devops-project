@@ -5,9 +5,10 @@ import { MAX_LISTINGS_PER_USER } from "@/modules/peer-to-peer/lib/skills";
 import { notifyNewMatches } from "@/modules/peer-to-peer/server/matching";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** Brings back a skill the user removed earlier. */
-export async function POST(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(_request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -40,3 +41,5 @@ export async function POST(_request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/me/skills/[id]/restore", __httpMetrics_POST);

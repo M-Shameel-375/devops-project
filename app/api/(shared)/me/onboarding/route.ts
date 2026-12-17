@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /**
  * Marks the welcome steps as seen, whether they were finished or skipped.
  * How complete the profile is gets worked out from the profile itself, not from this flag.
  */
-export async function POST() {
+async function __httpMetrics_POST() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -18,3 +19,5 @@ export async function POST() {
   }
   return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/me/onboarding", __httpMetrics_POST);

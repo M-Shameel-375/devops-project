@@ -6,6 +6,7 @@ import { formatWhen, MEETING_LENGTHS, type MeetingStatus } from "@/modules/peer-
 import { displayName, loadRoom, postSystemMessage, refreshProfileStats, roomAccess, type RoomAccess } from "@/modules/peer-to-peer/server/swap-room";
 import { mailSessionChanged, mailSessionConfirmed, mailSessionProposed } from "@/modules/peer-to-peer/server/swap-mail";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -31,7 +32,7 @@ const PAUSED = { error: "This swap is paused. Resume it to book sessions." };
 const side = z.enum(["me", "them"]);
 const teacherId = (room: RoomAccess, teacher: "me" | "them") => (teacher === "me" ? room.userId : room.otherId);
 
-export async function GET(request: Request, context: Context) {
+async function __httpMetrics_GET(request: Request, context: Context) {
   const room = await access(request, context);
   if (room instanceof NextResponse) return room;
 
@@ -57,7 +58,7 @@ const createSchema = z.discriminatedUnion("kind", [
 ]);
 
 /** Adds a goal, proposes a session, or saves your review. */
-export async function POST(request: Request, context: Context) {
+async function __httpMetrics_POST(request: Request, context: Context) {
   const room = await access(request, context);
   if (room instanceof NextResponse) return room;
 
@@ -153,7 +154,7 @@ const MEETING_RULES: Record<"accept" | "decline" | "cancel" | "complete", { from
 const MEETING_TEXT = { accept: "confirmed", decline: "declined", cancel: "cancelled", complete: "marked as completed" };
 
 /** Ticks off or removes a goal, or answers, cancels or completes a session. */
-export async function PATCH(request: Request, context: Context) {
+async function __httpMetrics_PATCH(request: Request, context: Context) {
   const room = await access(request, context);
   if (room instanceof NextResponse) return room;
 
@@ -219,3 +220,7 @@ export async function PATCH(request: Request, context: Context) {
 
   return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat/[id]/room", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/room", __httpMetrics_POST);
+export const PATCH = withHttpMetrics("PATCH", "/api/chat/[id]/room", __httpMetrics_PATCH);

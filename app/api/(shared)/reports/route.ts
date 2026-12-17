@@ -5,6 +5,7 @@ import { allowAuthRequest } from "@/shared/auth/rate-limit";
 import { conversationFor } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const REPORTS_PER_HOUR = 5;
 
@@ -20,7 +21,7 @@ const bodySchema = z.object({
  * Files a report for admins. A report about a chat is what lets an admin open that chat;
  * nobody else can read it.
  */
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -69,3 +70,5 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ success: true }, { status: 201 });
 }
+
+export const POST = withHttpMetrics("POST", "/api/reports", __httpMetrics_POST);

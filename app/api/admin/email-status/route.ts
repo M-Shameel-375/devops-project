@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { emailSetup } from "@/shared/email/send-email";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /**
  * Shows whether this deployment can send email, without revealing any secret.
  * Open /api/admin/email-status while signed in as an admin.
  */
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -20,3 +21,5 @@ export async function GET() {
 
   return NextResponse.json({ ready: problems.length === 0, ...setup, problems }, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/email-status", __httpMetrics_GET);

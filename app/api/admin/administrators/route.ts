@@ -4,6 +4,7 @@ import * as z from "zod";
 import { ADMIN_ACCESS_KEY, accessForUser, isRootEmail, requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const accessSchema = z.enum(["editor", "viewer"]);
 const addSchema = z.object({ email: z.email(), access: accessSchema });
@@ -38,7 +39,7 @@ async function loadManagedAdmin(userId: string) {
     return target.user;
 }
 
-export async function GET() {
+async function __httpMetrics_GET() {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -69,7 +70,7 @@ export async function GET() {
         }));
 }
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
     const actor = await requireAdmin("root");
     if (actor instanceof NextResponse) return actor;
 
@@ -124,7 +125,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
 
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
     const actor = await requireAdmin("root");
     if (actor instanceof NextResponse) return actor;
 
@@ -153,7 +154,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
 
-export async function DELETE(request: Request) {
+async function __httpMetrics_DELETE(request: Request) {
     const actor = await requireAdmin("root");
     if (actor instanceof NextResponse) return actor;
 
@@ -185,3 +186,8 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/administrators", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/admin/administrators", __httpMetrics_POST);
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/administrators", __httpMetrics_PATCH);
+export const DELETE = withHttpMetrics("DELETE", "/api/admin/administrators", __httpMetrics_DELETE);

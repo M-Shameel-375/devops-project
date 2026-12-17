@@ -7,11 +7,12 @@ import { requireUser } from "@/shared/auth/user-auth";
 import { refreshTrust } from "@/shared/trust/trust-score";
 import { profileSchema } from "@/shared/account/schemas";
 import { nextUsernameChange, USERNAME_CHANGE_DAYS } from "@/shared/account/username";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const UPLOAD_HOST = /^https:\/\/([a-z0-9-]+\.ufs\.sh|utfs\.io)\//i;
 const avatarSchema = z.object({ avatarUrl: z.string().url().regex(UPLOAD_HOST).nullable() });
 
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -59,7 +60,7 @@ export async function PATCH(request: Request) {
 }
 
 /** Sets the photo from a finished upload, or removes it with null. */
-export async function PUT(request: Request) {
+async function __httpMetrics_PUT(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -79,3 +80,6 @@ export async function PUT(request: Request) {
 
   return NextResponse.json({ success: true });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/me/profile", __httpMetrics_PATCH);
+export const PUT = withHttpMetrics("PUT", "/api/me/profile", __httpMetrics_PUT);

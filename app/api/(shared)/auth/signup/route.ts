@@ -4,8 +4,9 @@ import { authErrorMessage } from "@/shared/auth/messages";
 import { createClient } from "@/lib/supabase/server";
 import { recordActivity } from "@/shared/activity/user-activity";
 import { signUpSchema } from "@/shared/auth/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const body = signUpSchema.safeParse(await request.json().catch(() => null));
   if (!body.success) {
     return NextResponse.json(
@@ -42,3 +43,5 @@ export async function POST(request: Request) {
     hasSession: Boolean(data.session),
   });
 }
+
+export const POST = withHttpMetrics("POST", "/api/auth/signup", __httpMetrics_POST);

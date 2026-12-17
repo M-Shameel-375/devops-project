@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { describeUserAgent, type SignedInDevice } from "@/shared/account/devices";
 import { recordActivity } from "@/shared/activity/user-activity";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 interface SessionRow {
   id: string;
@@ -21,7 +22,7 @@ async function asUser() {
   return { supabase, currentId: typeof data?.claims?.session_id === "string" ? data.claims.session_id : null };
 }
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -46,7 +47,7 @@ export async function GET() {
 }
 
 /** Signs out one other device. */
-export async function DELETE(request: Request) {
+async function __httpMetrics_DELETE(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -63,3 +64,6 @@ export async function DELETE(request: Request) {
   await recordActivity(user.id, "Security", "Signed out a device", "Ended a session on another device.");
   return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/sessions", __httpMetrics_GET);
+export const DELETE = withHttpMetrics("DELETE", "/api/me/sessions", __httpMetrics_DELETE);

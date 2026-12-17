@@ -8,6 +8,7 @@ import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import type { AdminCatalog } from "@/modules/admin/lib/moderation";
 import { nameTaken, slugify } from "@/modules/admin/server/moderation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const nameField = z.string().trim().min(2, "Use at least 2 characters.").max(60, "Use 60 characters or fewer.");
 const descriptionField = z.string().trim().max(300).optional();
@@ -18,7 +19,7 @@ const bodySchema = z.discriminatedUnion("kind", [
 ]);
 
 /** The whole catalog, with how many live posts use each skill. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -67,7 +68,7 @@ export async function GET() {
 }
 
 /** Adds a skill or a category. */
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -103,3 +104,6 @@ export async function POST(request: Request) {
   const logged = await writeAdminLog({ actor, action: input.kind === "skill" ? "catalog_skill_added" : "catalog_category_added", targetLabel: input.name });
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING }, { status: 201 });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/catalog", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/admin/catalog", __httpMetrics_POST);

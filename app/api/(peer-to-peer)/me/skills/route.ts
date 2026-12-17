@@ -9,11 +9,12 @@ import { notifyNewMatches } from "@/modules/peer-to-peer/server/matching";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
 import { createSkillSchema, type CreateSkillInput } from "@/modules/peer-to-peer/lib/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const NEW_SKILLS_PER_HOUR = 10;
 
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -61,7 +62,7 @@ async function resolveSkillId(input: CreateSkillInput, userId: string) {
   return { id: created.id };
 }
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -158,3 +159,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unable to add this skill." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/skills", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/me/skills", __httpMetrics_POST);

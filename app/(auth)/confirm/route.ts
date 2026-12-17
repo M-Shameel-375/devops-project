@@ -3,8 +3,9 @@ import { redirect } from 'next/navigation'
 import { type NextRequest } from 'next/server'
 
 import { createClient } from '@/lib/supabase/server'
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET(request: NextRequest) {
+async function __httpMetrics_GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const token_hash = searchParams.get('token_hash')
   const code = searchParams.get('code')
@@ -36,3 +37,5 @@ export async function GET(request: NextRequest) {
 
   redirect('/error')
 }
+
+export const GET = withHttpMetrics("GET", "/confirm", __httpMetrics_GET);

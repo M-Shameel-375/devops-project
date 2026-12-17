@@ -4,6 +4,7 @@ import * as z from "zod";
 import { initialsFor, isRootEmail, refuseUserAction, requireAdmin } from "@/modules/admin/server/admin-auth";
 import { getAuditRows, LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 async function deleteRows(table: string, column: string, ids: string[]) {
     if (!ids.length) return;
@@ -13,7 +14,7 @@ async function deleteRows(table: string, column: string, ids: string[]) {
 
 const bodySchema = z.object({ reason: z.string().trim().min(3).max(500) });
 
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -62,7 +63,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     }, { headers: { "Cache-Control": "no-store" } });
 }
 
-export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
     const actor = await requireAdmin("editor");
     if (actor instanceof NextResponse) return actor;
 
@@ -139,3 +140,6 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
 
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/users/[id]", __httpMetrics_GET);
+export const DELETE = withHttpMetrics("DELETE", "/api/admin/users/[id]", __httpMetrics_DELETE);

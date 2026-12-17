@@ -7,6 +7,7 @@ import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import type { AdminAiOverview, AdminAiRequest } from "@/modules/admin/lib/api-types";
 import { aiProviderInfo } from "@/shared/ai/ai-client";
 import { forgetAiSettings, loadAiSettings } from "@/shared/ai/ai-server";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const DAY = 86_400_000;
 const HISTORY_DAYS = 30;
@@ -27,7 +28,7 @@ type RequestRow = {
 };
 
 /** AI settings, the provider in use, and usage. Questions and answers are never shown here. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -130,7 +131,7 @@ const patchSchema = z
   .refine((body) => Object.values(body).some((value) => value !== undefined), { message: "Nothing to change." });
 
 /** Turns the assistant or notes on and off, and sets the daily limits. Editors and above. */
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -168,3 +169,6 @@ export async function PATCH(request: Request) {
   const logged = await writeAdminLog({ actor, action: "ai_settings_changed", targetLabel: "AI assistant", reason: parts.join(", ") || "No change" });
   return NextResponse.json({ settings: await loadAiSettings(service, true), ...(logged ? {} : { warning: LOG_WARNING }) });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/ai", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/ai", __httpMetrics_PATCH);

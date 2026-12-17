@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ActivityCategory } from "@/shared/activity/user-activity";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type ActivityLogRow = {
   id: string;
@@ -36,7 +37,7 @@ function formatActivityRows(rows: ActivityLogRow[]) {
   });
 }
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const auth = await requireAdmin("viewer");
   if (auth instanceof NextResponse) return auth;
 
@@ -62,3 +63,5 @@ export async function GET() {
     headers: { "Cache-Control": "no-store" },
   });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/activity", __httpMetrics_GET);

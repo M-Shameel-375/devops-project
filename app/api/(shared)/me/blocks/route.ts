@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadPeople } from "@/modules/peer-to-peer/server/matching";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** The people you've blocked, so you can unblock them. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -24,3 +25,5 @@ export async function GET() {
   });
   return NextResponse.json(blocked, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/blocks", __httpMetrics_GET);

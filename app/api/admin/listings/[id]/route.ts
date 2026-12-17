@@ -5,13 +5,14 @@ import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { notify } from "@/shared/notifications/notify";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z
   .object({ action: z.enum(["remove", "restore"]), reason: z.string().trim().max(500).optional() })
   .refine((body) => body.action !== "remove" || (body.reason?.length ?? 0) >= 3, { message: "A reason is required to take a listing down." });
 
 /** Takes a listing down, or puts it back. Either way the owner is told. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -58,3 +59,5 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/listings/[id]", __httpMetrics_PATCH);

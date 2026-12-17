@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AdminSession, AdminSessionState } from "@/modules/admin/lib/api-types";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** A confirmed session this long past its end, and never marked complete, counts as missed. */
 const MISSED_AFTER_MS = 24 * 60 * 60 * 1000;
@@ -19,7 +20,7 @@ function stateOf(status: string, startsAt: string, minutes: number, now: number)
 }
 
 /** Every swap session (scheduled lesson) between members, newest first, with its live state. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -71,3 +72,5 @@ export async function GET() {
 
   return NextResponse.json(sessions, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/sessions", __httpMetrics_GET);

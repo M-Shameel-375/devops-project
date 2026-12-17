@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { recordActivity } from "@/shared/activity/user-activity";
 import { REMEMBER_COOKIE, rememberCookieOptions } from "@/lib/supabase/session-cookies";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const MAX_ATTEMPTS = 5;
 
@@ -31,7 +32,7 @@ function lockedMessage(minutes: number) {
   return `Too many failed attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}, or reset your password.`;
 }
 
-export async function POST(request: NextRequest) {
+async function __httpMetrics_POST(request: NextRequest) {
   if (!(await allowAuthRequest(`login:${clientAddress(request)}`, 20, 60))) {
     return failure(429, "rate_limited", "Too many attempts. Please wait a minute and try again.");
   }
@@ -144,3 +145,5 @@ export async function POST(request: NextRequest) {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const POST = withHttpMetrics("POST", "/api/auth/login", __httpMetrics_POST);

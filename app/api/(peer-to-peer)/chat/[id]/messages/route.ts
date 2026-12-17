@@ -6,6 +6,7 @@ import { CHAT_STATE_TEXT, DELETE_FOR_EVERYONE_MS, EDIT_WINDOW_MS, MAX_MESSAGE_LE
 import { conversationFor, MESSAGE_COLUMNS } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const MESSAGES_PER_MINUTE = 40;
 
@@ -24,7 +25,7 @@ const bodySchema = z
  * Sends a message. Only the two people in an open swap can send.
  * Everything that isn't needed for the answer runs after the reply.
  */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params, raw] = await Promise.all([requireUser(), context.params, request.json().catch(() => null)]);
   if (user instanceof NextResponse) return user;
 
@@ -102,7 +103,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 const editSchema = z.object({ id: z.uuid(), content: z.string().trim().min(1, "The message is empty.").max(MAX_MESSAGE_LENGTH) });
 
 /** Edits one of your own text messages, for a short while after sending it. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params, raw] = await Promise.all([requireUser(), context.params, request.json().catch(() => null)]);
   if (user instanceof NextResponse) return user;
 
@@ -138,7 +139,7 @@ const deleteSchema = z.object({ ids: z.array(z.uuid()).min(1).max(MAX_SELECTED),
  * Deletes messages. "everyone" removes your own recent messages for both people.
  * "me" hides any messages in this chat from your view only.
  */
-export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params, raw] = await Promise.all([requireUser(), context.params, request.json().catch(() => null)]);
   if (user instanceof NextResponse) return user;
 
@@ -182,3 +183,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   }
   return NextResponse.json({ deleted: valid, scope: "me" });
 }
+
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/messages", __httpMetrics_POST);
+export const PATCH = withHttpMetrics("PATCH", "/api/chat/[id]/messages", __httpMetrics_PATCH);
+export const DELETE = withHttpMetrics("DELETE", "/api/chat/[id]/messages", __httpMetrics_DELETE);

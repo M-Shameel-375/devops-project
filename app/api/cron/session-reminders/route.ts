@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { loadMeetings, replyReminder, startReminders } from "@/modules/peer-to-peer/server/swap-mail";
 import { mailMembers } from "@/shared/email/member-mail";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const MINUTE = 60_000;
 /** A proposal with no answer for this long gets one reminder. */
@@ -16,7 +17,7 @@ const BOOKED_AHEAD_MS = 60 * MINUTE;
  * Sends session reminder emails. A scheduler calls it every 5 minutes with the CRON_SECRET.
  * Each reminder is claimed (marked sent) before it goes out, so overlapping runs never send twice.
  */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "Not allowed." }, { status: 401 });
@@ -65,3 +66,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Reminders failed. Check that the email reminder SQL has been run." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/cron/session-reminders", __httpMetrics_GET);

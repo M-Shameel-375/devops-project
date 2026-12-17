@@ -3,8 +3,9 @@ import { NextResponse } from "next/server";
 import type { SkillCatalog } from "@/modules/peer-to-peer/lib/skills";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -21,3 +22,5 @@ export async function GET() {
 
   return NextResponse.json({ categories: categories.data, skills: skills.data } satisfies SkillCatalog);
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/skills/catalog", __httpMetrics_GET);

@@ -4,6 +4,7 @@ import { loadListings } from "@/modules/peer-to-peer/server/skills";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
 import { refreshTrust } from "@/shared/trust/trust-score";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const WEEKS = 8;
 const DAY_MS = 86_400_000;
@@ -27,7 +28,7 @@ interface MeetingRow {
   completed_at: string | null;
 }
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -132,3 +133,5 @@ export async function GET() {
     return NextResponse.json({ error: "Unable to load your dashboard." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/overview", __httpMetrics_GET);

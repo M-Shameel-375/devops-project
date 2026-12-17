@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isOwnBannerUrl } from "@/shared/account/portfolio";
 import { allowInMemory } from "@/shared/auth/rate-limit";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
 const MAX_BYTES = 4 * 1024 * 1024;
@@ -12,7 +13,7 @@ const ticketSchema = z.object({ contentType: z.enum(["image/png", "image/jpeg", 
 const saveSchema = z.object({ bannerUrl: z.string().url().nullable() });
 
 /** A one-time link to upload a banner into your own folder. */
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
 }
 
 /** Sets an uploaded banner, or removes it with null. */
-export async function PUT(request: Request) {
+async function __httpMetrics_PUT(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -41,3 +42,6 @@ export async function PUT(request: Request) {
   if (error) return NextResponse.json({ error: "Unable to save your banner." }, { status: 500 });
   return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/me/banner", __httpMetrics_POST);
+export const PUT = withHttpMetrics("PUT", "/api/me/banner", __httpMetrics_PUT);

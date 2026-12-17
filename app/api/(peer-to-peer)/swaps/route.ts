@@ -9,6 +9,7 @@ import { excludedPeople, isBlockedBetween, personSkillSets } from "@/modules/pee
 import { createAdminClient } from "@/lib/supabase/admin";
 import { MAX_INTRO_LENGTH, MAX_OPEN_SENT_REQUESTS, MAX_SWAPS_PER_PAIR } from "@/modules/peer-to-peer/lib/swaps";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const REQUESTS_PER_HOUR = 20;
 
@@ -21,7 +22,7 @@ const sendSchema = z.object({
   message: z.string().trim().max(MAX_INTRO_LENGTH).default(""),
 });
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -33,7 +34,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -113,3 +114,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unable to send your request." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/swaps", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/swaps", __httpMetrics_POST);

@@ -9,12 +9,13 @@ import { requireUser } from "@/shared/auth/user-auth";
 import { chatForPair } from "@/modules/peer-to-peer/server/swap-tracks";
 import { looksLikeId, normalizeUsername, USERNAME_PATTERN } from "@/shared/account/username";
 import { readLinks, readPortfolio } from "@/shared/account/portfolio";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NOT_FOUND = { error: "This person isn't available." };
 const REVIEWS_SHOWN = 10;
 
 /** A member's public profile, posts, track record and reviews, as another member sees them. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -109,3 +110,5 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     return NextResponse.json({ error: "Unable to load this profile." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/people/[id]", __httpMetrics_GET);

@@ -5,12 +5,13 @@ import type { AdminSwap } from "@/modules/admin/lib/api-types";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { skillNames, SWAP_COLUMNS, type SwapRow } from "@/modules/peer-to-peer/server/swap-requests";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const querySchema = z.object({ status: z.enum(["all", "pending", "accepted", "closed"]).default("all") });
 
 
 /** Every swap request between members, newest first. */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -58,3 +59,5 @@ export async function GET(request: Request) {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/swaps", __httpMetrics_GET);
