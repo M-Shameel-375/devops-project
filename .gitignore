@@ -69,3 +69,4 @@ next-env.d.ts
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/cicd.yml
+/actions-runner/
