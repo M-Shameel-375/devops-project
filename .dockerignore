@@ -4,6 +4,5 @@ node_modules
 .claude
 .vscode
 .env*
-tests
 docs
 Documentation
