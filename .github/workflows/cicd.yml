@@ -37,29 +37,24 @@ jobs:
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
           echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
-      - uses: docker/setup-buildx-action@v3
-
       - name: Build image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          load: true
-          tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ env.SHORT_SHA }}
-          build-args: |
-            NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-            NEXT_PUBLIC_APP_VERSION=${{ env.SHORT_SHA }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          docker build \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL" \
+            --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+            --build-arg NEXT_PUBLIC_APP_VERSION="$SHORT_SHA" \
+            -t "$IMAGE:latest" \
+            -t "$IMAGE:$SHORT_SHA" .
 
       - name: Security scan (Trivy)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:0.58.1 image \
+            ghcr.io/aquasecurity/trivy:0.58.1 image \
             --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 \
-            ${{ env.IMAGE }}:${{ env.SHORT_SHA }}
+            "$IMAGE:$SHORT_SHA"
 
       - name: Login to GHCR
         if: github.ref == 'refs/heads/main'
@@ -72,7 +67,7 @@ jobs:
       - name: Push image
         if: github.ref == 'refs/heads/main'
         run: |
-          docker push ${{ env.IMAGE }}:latest
-          docker push ${{ env.IMAGE }}:${{ env.SHORT_SHA }}
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:$SHORT_SHA"
 
   # deploy job will be added after the Kubernetes server is ready
