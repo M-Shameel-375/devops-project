@@ -80,7 +80,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Deploy new image to Kubernetes
-        shell: pwsh
+        shell: powershell
         env:
           IMAGE: ghcr.io/${{ github.repository }}
           COMMIT_SHA: ${{ github.sha }}
