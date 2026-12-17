@@ -6,6 +6,7 @@ import { roomAccess } from "@/modules/peer-to-peer/server/swap-room";
 import { allowAuthRequest } from "@/shared/auth/rate-limit";
 import { requireUser } from "@/shared/auth/user-auth";
 import { CHAT_IMAGE_TYPES, MAX_CHAT_IMAGE_BYTES } from "@/shared/chat/chat";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const UPLOADS_PER_MINUTE = 20;
 const EXTENSIONS: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
@@ -19,7 +20,7 @@ const bodySchema = z.object({
  * A one-time link to upload one photo into this chat's folder.
  * Only the two people in an open swap chat get one.
  */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -45,3 +46,5 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
   return NextResponse.json({ uploadUrl: data.signedUrl, publicUrl: bucket.getPublicUrl(path).data.publicUrl }, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/upload", __httpMetrics_POST);

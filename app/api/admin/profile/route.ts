@@ -3,6 +3,7 @@ import * as z from "zod";
 
 import { getAdminProfile, requireAdmin } from "@/modules/admin/server/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const updateSchema = z.object({
     name: z.string().trim().min(2).max(60),
@@ -13,7 +14,7 @@ const updateSchema = z.object({
 const UPLOAD_HOST = /^https:\/\/([a-z0-9-]+\.ufs\.sh|utfs\.io)\//i;
 const avatarSchema = z.object({ avatarUrl: z.string().url().regex(UPLOAD_HOST).nullable() });
 
-export async function GET() {
+async function __httpMetrics_GET() {
     const profile = await getAdminProfile();
     if (!profile) return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
 
@@ -21,7 +22,7 @@ export async function GET() {
 }
 
 /** Sets the photo from a finished upload, or removes it with null. */
-export async function PUT(request: Request) {
+async function __httpMetrics_PUT(request: Request) {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -40,7 +41,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ success: true });
 }
 
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -67,3 +68,7 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/profile", __httpMetrics_GET);
+export const PUT = withHttpMetrics("PUT", "/api/admin/profile", __httpMetrics_PUT);
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/profile", __httpMetrics_PATCH);

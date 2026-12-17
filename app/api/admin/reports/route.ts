@@ -5,11 +5,12 @@ import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import type { AdminReport } from "@/modules/admin/lib/moderation";
 import { REPORT_COLUMNS, toAdminReports, type ReportRow } from "@/modules/admin/server/reports";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const querySchema = z.object({ status: z.enum(["open", "resolved", "dismissed", "all"]).default("open") });
 
 /** The reports queue. "open" covers new reports and ones in review. */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -30,3 +31,5 @@ export async function GET(request: Request) {
   const reports: AdminReport[] = await toAdminReports(service, (data ?? []) as ReportRow[]);
   return NextResponse.json(reports, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/reports", __httpMetrics_GET);

@@ -5,12 +5,13 @@ import { conversationFor } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { RoomMedia } from "@/modules/peer-to-peer/lib/swap-room";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const LINK = /https?:\/\/[^\s<]+/gi;
 const LIMIT = 300;
 
 /** Photos, links and code shared in one chat, newest first. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -53,3 +54,5 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 
   return NextResponse.json(media, { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat/[id]/media", __httpMetrics_GET);

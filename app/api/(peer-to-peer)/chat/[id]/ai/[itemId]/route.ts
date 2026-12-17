@@ -4,6 +4,7 @@ import * as z from "zod";
 import { requireUser } from "@/shared/auth/user-auth";
 import { aiChatContext, postChatMessage } from "@/modules/peer-to-peer/server/ai-chat";
 import { CHAT_STATE_TEXT, toChatMessage } from "@/shared/chat/chat";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type Params = { params: Promise<{ id: string; itemId: string }> };
 
@@ -15,7 +16,7 @@ async function parse(context: Params) {
 }
 
 /** Shares one of your private AI answers in the chat, so your partner sees it too. */
-export async function POST(_request: Request, context: Params) {
+async function __httpMetrics_POST(_request: Request, context: Params) {
   const [user, ids] = await Promise.all([requireUser(), parse(context)]);
   if (user instanceof NextResponse) return user;
   if (!ids) return NextResponse.json({ error: "That answer wasn't found." }, { status: 404 });
@@ -37,7 +38,7 @@ export async function POST(_request: Request, context: Params) {
 }
 
 /** Deletes one of your private AI answers, or notes you made (?kind=note). */
-export async function DELETE(request: Request, context: Params) {
+async function __httpMetrics_DELETE(request: Request, context: Params) {
   const [user, ids] = await Promise.all([requireUser(), parse(context)]);
   if (user instanceof NextResponse) return user;
   if (!ids) return NextResponse.json({ error: "That item wasn't found." }, { status: 404 });
@@ -55,3 +56,6 @@ export async function DELETE(request: Request, context: Params) {
   if (!data?.length) return NextResponse.json({ error: "Only the person who made this can delete it." }, { status: 404 });
   return NextResponse.json({ deleted: ids.itemId });
 }
+
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/ai/[itemId]", __httpMetrics_POST);
+export const DELETE = withHttpMetrics("DELETE", "/api/chat/[id]/ai/[itemId]", __httpMetrics_DELETE);

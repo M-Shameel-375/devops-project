@@ -3,6 +3,7 @@ import * as z from "zod";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -12,7 +13,7 @@ async function target(context: Context, userId: string) {
 }
 
 /** Blocks a member: no requests, matches or messages either way. They aren't told. */
-export async function POST(_request: Request, context: Context) {
+async function __httpMetrics_POST(_request: Request, context: Context) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -28,7 +29,7 @@ export async function POST(_request: Request, context: Context) {
   return NextResponse.json({ success: true });
 }
 
-export async function DELETE(_request: Request, context: Context) {
+async function __httpMetrics_DELETE(_request: Request, context: Context) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -43,3 +44,6 @@ export async function DELETE(_request: Request, context: Context) {
 
   return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/people/[id]/block", __httpMetrics_POST);
+export const DELETE = withHttpMetrics("DELETE", "/api/people/[id]/block", __httpMetrics_DELETE);

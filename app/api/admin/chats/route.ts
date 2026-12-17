@@ -8,6 +8,7 @@ import { messageCounts } from "@/modules/peer-to-peer/server/chat-list-queries";
 import { CONVERSATION_COLUMNS, type ConversationRow } from "@/modules/peer-to-peer/server/conversations";
 import { skillNames } from "@/modules/peer-to-peer/server/swap-requests";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const querySchema = z.object({ state: z.enum(["all", "active", "paused", "reported"]).default("all") });
 
@@ -15,7 +16,7 @@ const querySchema = z.object({ state: z.enum(["all", "active", "paused", "report
  * Conversation details for oversight: who, which swap, how active, and any reports.
  * Message text is never included here. It can only be read from a report.
  */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -75,3 +76,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unable to load conversations." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/chats", __httpMetrics_GET);

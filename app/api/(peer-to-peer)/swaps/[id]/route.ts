@@ -9,6 +9,7 @@ import { chatForPair, openSkillKeys, pairSwaps, postPairNotice, reanchorChat, re
 import { isBlockedBetween } from "@/modules/peer-to-peer/server/matching";
 import { requireUser } from "@/shared/auth/user-auth";
 import { notify, type NotificationType } from "@/shared/notifications/notify";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const ACTIONS = ["accept", "reject", "ignore", "cancel", "pause", "resume", "ask-resume", "undo-cancel", "restart", "accept-restart", "decline-restart"] as const;
 type Action = (typeof ACTIONS)[number];
@@ -44,7 +45,7 @@ async function cancelUpcomingSessions(service: Service, swapId: string) {
  * Everything you can do with a swap: answer or cancel a request, pause and resume a running swap,
  * undo a cancel for a few seconds, and ask to restart (or agree to restart) a recently ended one.
  */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -203,3 +204,5 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ success: true });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/swaps/[id]", __httpMetrics_PATCH);

@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 import { CONVERSATION_COLUMNS, summarizeConversations, type ConversationRow } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** The signed-in user's conversations, most recent first. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -27,3 +28,5 @@ export async function GET() {
     return NextResponse.json({ error: "Unable to load your messages." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat", __httpMetrics_GET);

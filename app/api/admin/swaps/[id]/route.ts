@@ -6,11 +6,12 @@ import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { notify } from "@/shared/notifications/notify";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { reanchorChat } from "@/modules/peer-to-peer/server/swap-tracks";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({ action: z.literal("cancel"), reason: z.string().trim().min(3).max(500) });
 
 /** Cancels an open request or an active swap. Both people are told why. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -54,3 +55,5 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/swaps/[id]", __httpMetrics_PATCH);

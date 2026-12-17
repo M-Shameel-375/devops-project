@@ -6,6 +6,7 @@ import { notifyNewMatches } from "@/modules/peer-to-peer/server/matching";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
 import { updateSkillSchema } from "@/modules/peer-to-peer/lib/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -16,7 +17,7 @@ async function listingId(context: Context) {
   return parsed.success ? parsed.data : null;
 }
 
-export async function GET(_request: Request, context: Context) {
+async function __httpMetrics_GET(_request: Request, context: Context) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -34,7 +35,7 @@ export async function GET(_request: Request, context: Context) {
   }
 }
 
-export async function PATCH(request: Request, context: Context) {
+async function __httpMetrics_PATCH(request: Request, context: Context) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -98,7 +99,7 @@ export async function PATCH(request: Request, context: Context) {
 }
 
 /** Removing a skill archives it, so swaps that used it keep their history. */
-export async function DELETE(_request: Request, context: Context) {
+async function __httpMetrics_DELETE(_request: Request, context: Context) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -121,3 +122,7 @@ export async function DELETE(_request: Request, context: Context) {
 
   return data ? NextResponse.json({ success: true }) : NextResponse.json(NOT_FOUND, { status: 404 });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/skills/[id]", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/me/skills/[id]", __httpMetrics_PATCH);
+export const DELETE = withHttpMetrics("DELETE", "/api/me/skills/[id]", __httpMetrics_DELETE);

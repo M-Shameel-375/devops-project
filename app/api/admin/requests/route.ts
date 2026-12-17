@@ -4,11 +4,12 @@ import * as z from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { SUPPORT_COLUMNS, toSupportRequest, type AdminSupportRequest, type SupportRow } from "@/shared/support/support";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const querySchema = z.object({ status: z.enum(["all", "open", "in_progress", "closed"]).default("all") });
 
 /** Help requests from members, newest first, with who sent them. */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -49,3 +50,5 @@ export async function GET(request: Request) {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/requests", __httpMetrics_GET);

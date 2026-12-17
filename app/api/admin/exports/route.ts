@@ -3,6 +3,7 @@ import * as z from "zod";
 
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { writeAdminLog } from "@/modules/admin/server/admin-log";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({
   dataset: z.string().trim().min(1).max(60),
@@ -13,7 +14,7 @@ const bodySchema = z.object({
 });
 
 /** Records an export in the audit log. Files are made in the admin's browser from data they can already see. */
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -30,3 +31,5 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ ok: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/admin/exports", __httpMetrics_POST);

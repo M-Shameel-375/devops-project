@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { allowAuthRequest } from "@/shared/auth/rate-limit";
 import { requireUser } from "@/shared/auth/user-auth";
 import { SUPPORT_COLUMNS, SUPPORT_KINDS, toSupportRequest, type SupportRow } from "@/shared/support/support";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const REQUESTS_PER_HOUR = 5;
 const KINDS = SUPPORT_KINDS.map((kind) => kind.value) as [string, ...string[]];
@@ -16,7 +17,7 @@ const bodySchema = z.object({
 });
 
 /** Your own help requests, newest first, with any answer from the team. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -29,7 +30,7 @@ export async function GET() {
 }
 
 /** Sends a new help request to the Skill-Verse admins. */
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -51,3 +52,6 @@ export async function POST(request: Request) {
   }
   return NextResponse.json(toSupportRequest(data as SupportRow), { status: 201 });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/support", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/me/support", __httpMetrics_POST);

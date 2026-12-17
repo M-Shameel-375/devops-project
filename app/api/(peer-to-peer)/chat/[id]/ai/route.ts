@@ -9,11 +9,12 @@ import { askMessages, chatTranscript, limitsFor, logAiRequest } from "@/shared/a
 import { MAX_AI_QUESTION, stripAiTag, type AiPanelData } from "@/shared/ai/ai";
 import { CHAT_STATE_TEXT, MAX_MESSAGE_LENGTH, toChatMessage, type ChatMessage } from "@/shared/chat/chat";
 import { aiChatContext, EXCHANGE_COLUMNS, postChatMessage, toExchange, toNote, type ExchangeRow, type NoteRow } from "@/modules/peer-to-peer/server/ai-chat";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const ASKS_PER_MINUTE = 6;
 
 /** Your private AI questions in this chat, the AI panel conversation, notes, and today's limits. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params] = await Promise.all([requireUser(), context.params]);
   if (user instanceof NextResponse) return user;
 
@@ -61,7 +62,7 @@ const askSchema = z.object({
  * - inline + private: only you see the question and answer, in your chat.
  * - panel: the private AI panel, which works only on what's in the chat.
  */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const [user, params, raw] = await Promise.all([requireUser(), context.params, request.json().catch(() => null)]);
   if (user instanceof NextResponse) return user;
 
@@ -144,3 +145,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (!answerRow) return NextResponse.json({ error: "The answer couldn't be posted. Please try again.", question: questionMessage }, { status: 500 });
   return NextResponse.json({ question: questionMessage, message: toChatMessage(answerRow, user.id), asksLeft }, { status: 201 });
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat/[id]/ai", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/ai", __httpMetrics_POST);

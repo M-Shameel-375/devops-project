@@ -8,6 +8,7 @@ import { REPORT_COLUMNS, toAdminReports, type ReportRow } from "@/modules/admin/
 import type { ChatMessageType } from "@/shared/chat/chat";
 import { notify } from "@/shared/notifications/notify";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -27,7 +28,7 @@ async function loadReport(context: Context) {
  * One report. For a chat report, editors also get the conversation, and that view is
  * written to the audit log. This is the only way an admin can read a chat.
  */
-export async function GET(_request: Request, context: Context) {
+async function __httpMetrics_GET(_request: Request, context: Context) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -84,7 +85,7 @@ const bodySchema = z.discriminatedUnion("action", [
 ]);
 
 /** Changes a report's status, warns the reported member, or removes a reported message. */
-export async function PATCH(request: Request, context: Context) {
+async function __httpMetrics_PATCH(request: Request, context: Context) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -145,3 +146,6 @@ export async function PATCH(request: Request, context: Context) {
 
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/reports/[id]", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/reports/[id]", __httpMetrics_PATCH);

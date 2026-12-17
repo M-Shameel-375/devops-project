@@ -6,6 +6,7 @@ import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { allowAuthRequest } from "@/shared/auth/rate-limit";
 import { mailFromTeam } from "@/shared/email/account-mail";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({
   subject: z.string().trim().min(3).max(120),
@@ -13,7 +14,7 @@ const bodySchema = z.object({
 });
 
 /** An admin writes to one member. Sent from the team address and recorded in the audit log. */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -36,3 +37,5 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const logged = await writeAdminLog({ actor, action: "email_sent", targetUserId: id.data, targetLabel: target.user.email, reason: body.data.subject });
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const POST = withHttpMetrics("POST", "/api/admin/users/[id]/email", __httpMetrics_POST);

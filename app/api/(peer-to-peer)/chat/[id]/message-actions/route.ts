@@ -6,6 +6,7 @@ import { CHAT_STATE_TEXT, MAX_PINNED, MAX_SELECTED, REACTIONS, type ChatState, t
 import { chatStates, conversationFor, hiddenFor, MESSAGE_COLUMNS, withExtras } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NOT_FOUND = { error: "This conversation wasn't found." };
 const ACTIONS_PER_MINUTE = 60;
@@ -29,7 +30,7 @@ async function load(params: Promise<{ id: string }>) {
 }
 
 /** Your starred messages in this chat, newest first. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const loaded = await load(context.params);
   if (loaded.failure) return loaded.failure;
   const { user, service, conversation } = loaded;
@@ -49,7 +50,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 }
 
 /** React to, pin or star messages. Reactions and pins need an open chat; stars are private and always allowed. */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const loaded = await load(context.params);
   if (loaded.failure) return loaded.failure;
   const { user, service, conversation } = loaded;
@@ -104,3 +105,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const [message] = await withExtras(service, fresh ? [fresh as MessageRow] : [], user.id);
   return NextResponse.json(message ?? null);
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat/[id]/message-actions", __httpMetrics_GET);
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/message-actions", __httpMetrics_POST);

@@ -7,11 +7,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { notify } from "@/shared/notifications/notify";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({ action: z.literal("cancel"), reason: z.string().trim().min(3).max(500) });
 
 /** Cancels a requested or upcoming session. Both people are told why, in a notification and in their chat. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -63,3 +64,5 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   const logged = await writeAdminLog({ actor, action: "session_cancelled", targetUserId: data.teacher_id, targetLabel: `Session "${data.topic}"`, reason: body.data.reason });
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/sessions/[id]", __httpMetrics_PATCH);

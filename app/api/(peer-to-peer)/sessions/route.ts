@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 
 import { loadSessions } from "@/modules/peer-to-peer/server/sessions";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** Your swap sessions, and the open swaps you can schedule a session in. */
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -15,3 +16,5 @@ export async function GET() {
     return NextResponse.json({ error: "Unable to load your sessions." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/sessions", __httpMetrics_GET);

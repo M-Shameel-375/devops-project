@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 
 import { getAdminUser } from "@/modules/admin/server/admin-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await getAdminUser();
 
   if (!user) {
@@ -20,3 +21,5 @@ export async function GET() {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/session", __httpMetrics_GET);

@@ -5,6 +5,7 @@ import { endUserSessions, refuseUserAction, requireAdmin } from "@/modules/admin
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { mailAccountStatus } from "@/shared/email/account-mail";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({
     userId: z.uuid(),
@@ -14,7 +15,7 @@ const bodySchema = z.object({
     email: z.boolean().default(true),
 });
 
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
     const actor = await requireAdmin("editor");
     if (actor instanceof NextResponse) return actor;
 
@@ -67,3 +68,5 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/users/status", __httpMetrics_PATCH);

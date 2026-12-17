@@ -5,11 +5,12 @@ import { MESSAGE_PAGE_SIZE, type ConversationDetail } from "@/shared/chat/chat";
 import { conversationFor, hiddenFor, markReceipts, MESSAGE_COLUMNS, pinnedMessages, summarizeConversations, withExtras, type MessageRow } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NOT_FOUND = { error: "This conversation wasn't found." };
 
 /** One conversation with its latest messages. Pass ?before= to load older ones. */
-export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -62,3 +63,5 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     return NextResponse.json({ error: "Unable to load this conversation." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/chat/[id]", __httpMetrics_GET);

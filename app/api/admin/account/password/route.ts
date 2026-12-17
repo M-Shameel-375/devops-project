@@ -7,10 +7,11 @@ import { writeAdminLog } from "@/modules/admin/server/admin-log";
 import { allowAuthRequest } from "@/shared/auth/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { passwordSchema } from "@/shared/auth/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({ currentPassword: z.string().min(1), newPassword: passwordSchema });
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -54,3 +55,5 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/admin/account/password", __httpMetrics_POST);

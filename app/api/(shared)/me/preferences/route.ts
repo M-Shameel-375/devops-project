@@ -3,8 +3,9 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
 import { preferencesSchema, type PreferencesInput } from "@/shared/account/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -31,7 +32,7 @@ export async function GET() {
   );
 }
 
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -57,3 +58,6 @@ export async function PATCH(request: Request) {
 
   return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/preferences", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/me/preferences", __httpMetrics_PATCH);

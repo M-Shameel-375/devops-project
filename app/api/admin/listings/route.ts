@@ -5,6 +5,7 @@ import type { AdminListing } from "@/modules/admin/lib/api-types";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { skillNames } from "@/modules/peer-to-peer/server/swap-requests";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const querySchema = z.object({
   status: z.enum(["active", "removed", "archived", "all"]).default("active"),
@@ -13,7 +14,7 @@ const querySchema = z.object({
 
 
 /** Every member's offers (teach) and requests (learn), for moderation. */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -82,3 +83,5 @@ export async function GET(request: Request) {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/listings", __httpMetrics_GET);

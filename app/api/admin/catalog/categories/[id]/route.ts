@@ -5,6 +5,7 @@ import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { nameTaken } from "@/modules/admin/server/moderation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z
   .object({
@@ -15,7 +16,7 @@ const bodySchema = z
   .refine((body) => Object.values(body).some((value) => value !== undefined), { message: "Nothing to change." });
 
 /** Renames or switches off a category. A switched-off category can't be picked for new skills. */
-export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin("editor");
   if (actor instanceof NextResponse) return actor;
 
@@ -51,3 +52,5 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const PATCH = withHttpMetrics("PATCH", "/api/admin/catalog/categories/[id]", __httpMetrics_PATCH);

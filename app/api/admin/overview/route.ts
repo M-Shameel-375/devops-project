@@ -3,11 +3,12 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { getAuditRows } from "@/modules/admin/server/admin-log";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const CHART_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -69,3 +70,5 @@ export async function GET() {
     { headers: { "Cache-Control": "no-store" } },
   );
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/overview", __httpMetrics_GET);

@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
     const actor = await requireAdmin("viewer");
     if (actor instanceof NextResponse) return actor;
 
@@ -81,3 +82,5 @@ export async function GET() {
         headers: { "Cache-Control": "no-store" },
     });
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/users", __httpMetrics_GET);

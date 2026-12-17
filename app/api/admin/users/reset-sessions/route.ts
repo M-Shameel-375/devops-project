@@ -4,13 +4,14 @@ import * as z from "zod";
 import { endUserSessions, refuseUserAction, requireAdmin } from "@/modules/admin/server/admin-auth";
 import { LOG_WARNING, writeAdminLog } from "@/modules/admin/server/admin-log";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({
     userId: z.uuid(),
     reason: z.string().trim().max(500).optional(),
 });
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
     const actor = await requireAdmin("editor");
     if (actor instanceof NextResponse) return actor;
 
@@ -35,3 +36,5 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, warning: logged ? undefined : LOG_WARNING });
 }
+
+export const POST = withHttpMetrics("POST", "/api/admin/users/reset-sessions", __httpMetrics_POST);

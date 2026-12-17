@@ -7,10 +7,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
 import { mailPasswordChanged } from "@/shared/email/account-mail";
 import { passwordSchema } from "@/shared/auth/schemas";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({ currentPassword: z.string().min(1), newPassword: passwordSchema });
 
-export async function POST(request: Request) {
+async function __httpMetrics_POST(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -47,3 +48,5 @@ export async function POST(request: Request) {
   after(() => mailPasswordChanged(user.id));
   return NextResponse.json({ success: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/me/password", __httpMetrics_POST);

@@ -6,6 +6,7 @@ import { liveListings, loadPeople, toPostSummary, type LiveListing } from "@/mod
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ExploreItem } from "@/modules/peer-to-peer/lib/swaps";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const PAGE_SIZE = 24;
 
@@ -26,7 +27,7 @@ const cursorSchema = z.tuple([z.iso.datetime({ offset: true }), z.uuid()]);
  * The database picks the page, newest first, skipping banned, private and blocked members,
  * and continues from a cursor, so it stays quick however many listings there are.
  */
-export async function GET(request: Request) {
+async function __httpMetrics_GET(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -83,3 +84,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unable to load offers and requests." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/explore", __httpMetrics_GET);

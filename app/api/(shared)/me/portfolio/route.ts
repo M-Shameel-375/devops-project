@@ -4,8 +4,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { portfolioSchema, readLinks, readPortfolio, type PortfolioData } from "@/shared/account/portfolio";
 import { recordActivity } from "@/shared/activity/user-activity";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -23,7 +24,7 @@ export async function GET() {
 }
 
 /** Saves links, projects and whether the public page is on. */
-export async function PATCH(request: Request) {
+async function __httpMetrics_PATCH(request: Request) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -40,3 +41,6 @@ export async function PATCH(request: Request) {
   await recordActivity(user.id, "Account", "Updated portfolio", portfolioPublic ? "Updated the portfolio. The public page is on." : "Updated the portfolio.");
   return NextResponse.json({ success: true });
 }
+
+export const GET = withHttpMetrics("GET", "/api/me/portfolio", __httpMetrics_GET);
+export const PATCH = withHttpMetrics("PATCH", "/api/me/portfolio", __httpMetrics_PATCH);

@@ -4,6 +4,7 @@ import { callContext } from "@/modules/peer-to-peer/server/sessions";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAppUser, requireUser } from "@/shared/auth/user-auth";
 import { notify } from "@/shared/notifications/notify";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 /** One ring per call this often, so rejoining doesn't flood the partner. */
 const RING_GAP_MS = 3 * 60_000;
@@ -13,7 +14,7 @@ const CALL_LINE = "📞";
  * Tells the partner you're in the call: a notification with a Join button, and a line in the
  * swap chat. Called by the call screen once you've joined and your partner isn't there yet.
  */
-export async function POST(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(_request: Request, context: { params: Promise<{ id: string }> }) {
   const signedIn = await requireUser();
   if (signedIn instanceof NextResponse) return signedIn;
   const user = await getAppUser();
@@ -56,3 +57,5 @@ export async function POST(_request: Request, context: { params: Promise<{ id: s
 
   return NextResponse.json({ rang: true });
 }
+
+export const POST = withHttpMetrics("POST", "/api/calls/[id]/ring", __httpMetrics_POST);

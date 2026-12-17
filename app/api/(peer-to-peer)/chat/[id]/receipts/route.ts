@@ -4,11 +4,12 @@ import * as z from "zod";
 import { conversationFor, markReceipts } from "@/modules/peer-to-peer/server/conversations";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/shared/auth/user-auth";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const bodySchema = z.object({ read: z.boolean() });
 
 /** Records that this person received, or read, the other person's messages. */
-export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -23,3 +24,5 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   await markReceipts(service, [conversation.id], user.id, body.data.read);
   return new NextResponse(null, { status: 204 });
 }
+
+export const POST = withHttpMetrics("POST", "/api/chat/[id]/receipts", __httpMetrics_POST);

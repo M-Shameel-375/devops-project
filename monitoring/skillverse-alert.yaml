@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: skillverse-http-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: skillverse.http
+      rules:
+        - alert: SkillVerseHighHttp5xxRate
+          expr: |
+            sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_requests_total[5m])), 1e-9)
+            > 0.05
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: SkillVerse HTTP 5xx rate is above 5%
+            description: More than 5% of SkillVerse API requests returned 5xx responses for at least 2 minutes.

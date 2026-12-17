@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 
 import { requireAdmin } from "@/modules/admin/server/admin-auth";
 import { getAuditRows } from "@/modules/admin/server/admin-log";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
-export async function GET() {
+async function __httpMetrics_GET() {
   const actor = await requireAdmin("viewer");
   if (actor instanceof NextResponse) return actor;
 
@@ -14,3 +15,5 @@ export async function GET() {
     return NextResponse.json({ error: "Unable to load the audit log." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/admin/audit", __httpMetrics_GET);

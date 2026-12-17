@@ -8,6 +8,7 @@ import type { SkillName } from "@/modules/peer-to-peer/lib/skills";
 import type { ListingDetail, ProfilePost } from "@/modules/peer-to-peer/lib/swaps";
 import { requireUser } from "@/shared/auth/user-auth";
 import { chatForPair } from "@/modules/peer-to-peer/server/swap-tracks";
+import { withHttpMetrics } from "@/lib/http-metrics";
 
 const NOT_FOUND = { error: "This post isn't available any more." };
 const MORE_POSTS = 4;
@@ -21,7 +22,7 @@ const toPost = (row: LiveListing, names: Map<string, SkillName>): ProfilePost =>
 });
 
 /** One live post with the person who posted it. Opening someone else's post counts as a view. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+async function __httpMetrics_GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   if (user instanceof NextResponse) return user;
 
@@ -85,3 +86,5 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     return NextResponse.json({ error: "Unable to load this post." }, { status: 500 });
   }
 }
+
+export const GET = withHttpMetrics("GET", "/api/explore/[id]", __httpMetrics_GET);
