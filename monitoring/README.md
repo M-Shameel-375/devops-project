@@ -2,15 +2,18 @@
 
 This bundle installs Prometheus, Grafana, Loki, and Promtail into the existing
 `k3d-skillverse` cluster. Resource requests and limits are kept small for a
-local development machine. Loki storage is temporary, so collected logs are
-lost if its pod is replaced. Do not expose Loki or Prometheus directly to the
-public internet.
+local development machine. Kubernetes state and node-exporter metrics and
+the chart's example dashboards are disabled; the project dashboard is imported
+separately. Loki storage is temporary, so collected logs are lost if its pod
+is replaced. Do not expose Loki or Prometheus directly to the public internet.
 
 The app exposes `http_requests_total` and
 `http_request_duration_seconds` at `/api/metrics`. Labels use the HTTP method
 and Next.js route template, never query strings, user IDs, or other request
 values. `/api/health` and `/api/metrics` are excluded from app traffic metrics
 so Kubernetes probes and Prometheus scrapes do not skew the dashboard.
+Prometheus is the sole default Grafana data source. The Loki chart's separate
+datasource sidecar is disabled to avoid provisioning two defaults.
 
 ## Install
 
@@ -57,6 +60,73 @@ kubectl port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090 -n moni
 ```
 
 The `serviceMonitor/monitoring/skillverse/0` target should show **UP**.
+
+## Grafana restart troubleshooting
+
+The Grafana container image may be distroless, so `kubectl exec ... -- env`
+can fail because the image does not include shell utilities. The fatal error
+was duplicate default data sources: the Loki chart and Prometheus chart both
+marked a data source as default. The Loki chart's datasource sidecar is now
+disabled; Prometheus remains the only default, and the Prometheus chart
+provisions the Loki data source.
+
+The values file disables Grafana's asynchronous plugin preinstall attempts
+and raises Grafana's memory/CPU limits to allow startup on a small local
+cluster. It also disables optional node/state exporters and chart example
+dashboards to reduce work on the single-node cluster. Apply the updated values
+from the `monitoring` directory:
+
+```powershell
+helm upgrade --install loki grafana/loki-stack --namespace monitoring --values .\loki-stack-values.yaml
+helm upgrade --install monitoring prometheus-community/kube-prometheus-stack --namespace monitoring --values .\kube-prometheus-stack-values.yaml
+kubectl rollout restart deployment/monitoring-grafana -n monitoring
+kubectl rollout status deployment/monitoring-grafana -n monitoring --timeout=10m
+kubectl get pods -n monitoring
+kubectl logs deployment/monitoring-grafana -n monitoring -c grafana --tail=50
+```
+
+Grafana gets a five-minute liveness startup grace period because its initial
+startup on this single-node cluster takes longer than its default probe delay.
+The old Grafana pod remains during the rolling update until the new pod is
+ready; that is expected.
+
+If Grafana exits during datasource provisioning, confirm only Prometheus is
+the default. Reapply the Loki chart values above to remove its datasource
+ConfigMap, then restart Grafana.
+
+Check whether the setting is present without entering the container:
+
+```powershell
+kubectl get deployment monitoring-grafana -n monitoring -o jsonpath="{.spec.template.spec.containers[?(@.name=='grafana')].env}"
+```
+
+The Grafana container should become ready with no repeated restarts. If it
+still restarts, collect the current and previous logs plus pod events:
+
+```powershell
+kubectl logs deployment/monitoring-grafana -n monitoring -c grafana --previous --tail=100
+kubectl describe pod -n monitoring -l app.kubernetes.io/instance=monitoring,app.kubernetes.io/name=grafana
+```
+
+If `kubectl` itself reports `TLS handshake timeout`, the Kubernetes API is
+temporarily overloaded or unavailable; that is separate from Grafana's rollout.
+Wait a minute and check readiness before retrying Helm:
+
+```powershell
+kubectl get --raw=/readyz --request-timeout=60s
+docker stats --no-stream k3d-skillverse-server-0
+```
+
+If the API remains unavailable, restart only the k3d server container. This
+briefly stops the local cluster; it does not delete the container or its data:
+
+```powershell
+docker restart k3d-skillverse-server-0
+kubectl get --raw=/readyz --request-timeout=60s
+```
+
+After `/readyz` succeeds, apply the reduced Helm values again and check rollout
+status.
 
 ## Open Grafana
 
